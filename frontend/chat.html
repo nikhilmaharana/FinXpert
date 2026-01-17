@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinXpert Chatbot</title>
+  <link rel="stylesheet" href="chat.css">
+  <!-- Include Plotly for potential visualizations -->
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>FinXpert Chatbot</h1>
+  </header>
+  <div id="chatContainer">
+    <div id="chatHistory"></div>
+    <div id="chatInputArea">
+      <input type="text" id="chatInput" placeholder="Type your message..." />
+        <button id="voiceChat">🎤</button>
+      <button id="sendChat">Send</button>
+    </div>
+  </div>
+  <!-- Optional div to render visualization if returned -->
+  <div id="graphDiv" style="width: 600px; height: 400px; margin: 20px auto;"></div>
+  <script src="chat.js"></script>
+</body>
+</html>

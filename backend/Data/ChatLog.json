@@ -1,0 +1,162 @@
+[
+    {
+        "role": "user",
+        "content": "what is current gdp growthrate in india ?"
+    },
+    {
+        "role": "assistant",
+        "content": "According to the available search results, the current GDP growth rate in India is 6.4% in FY 2024-25."
+    },
+    {
+        "role": "user",
+        "content": "What are the inflation trends in India this year?"
+    },
+    {
+        "role": "assistant",
+        "content": "According to the available search results, the inflation trends in India this year are as follows:\n\n* The annual inflation rate in India eased to 5.22% in December 2024 from 5.38% in the previous month.\n* India's annual inflation rate dropped to 3.62% in February 2025, down from a revised 4.26% in the previous month.\n* CPI inflation is expected to decline to 3.9% in Q4 FY25 and average 4.7% for FY25.\n* FY26 inflation is projected in the range of 4.0-4.2%.\n* Kerala saw 7.3% inflation in February 2025, the highest among states, while Chhattisgarh recorded 4.9% inflation in the same month."
+    },
+    {
+        "role": "user",
+        "content": "What are the inflation trends in India this year?"
+    },
+    {
+        "role": "assistant",
+        "content": "According to the available search results, the inflation trends in India this year are:\n\n* The annual inflation rate in India eased to 5.22% in December 2024.\n* India's annual inflation rate dropped to 3.61% in February 2025.\n* CPI inflation is expected to decline to 3.9% in Q4 FY25 and average 4.7% for FY25.\n* FY26 inflation is projected in the range of 4.0-4.2%."
+    },
+    {
+        "role": "user",
+        "content": "What is the current GDP Growthrate in india ?"
+    },
+    {
+        "role": "assistant",
+        "content": "According to the available search results, the current GDP growth rate in India is 6.4% in FY 2024-25."
+    },
+    {
+        "role": "user",
+        "content": "hello"
+    },
+    {
+        "role": "assistant",
+        "content": "It seems you're referring to the song \"Hello\" by Adele. The song was released on October 23, 2015, as the lead single from her third studio album."
+    },
+    {
+        "role": "user",
+        "content": "Whats the current price of Bitcoin Now ?"
+    },
+    {
+        "role": "assistant",
+        "content": "According to the available search results, the current price of Bitcoin is $85,759.09 per (BTC / USD) with a current market cap of $1,701.40B USD."
+    },
+    {
+        "role": "user",
+        "content": "Whats the current price of Bitcoin in INR Now ?"
+    },
+    {
+        "role": "assistant",
+        "content": "According to the available search results, the current price of Bitcoin is \u20b97,421,145."
+    },
+    {
+        "role": "user",
+        "content": "Whats the current price of Bitcoin in INR Now ?"
+    },
+    {
+        "role": "assistant",
+        "content": "According to the available search results, the current price of Bitcoin is \u20b97,421,145 or \u20b956 (as per WazirX exchange)."
+    },
+    {
+        "role": "user",
+        "content": "what are the key components of India's GDP, and how are they calculated ?"
+    },
+    {
+        "role": "assistant",
+        "content": "According to the available search results, the key components of India's GDP are calculated using two methods:\n\n1. **Expenditure Method**: This method calculates GDP by adding up the amount spent by different groups on goods and services. The components are:\n\t* Private Final Consumption Expenditure (PFCE): Expenditure by households and non-profit institutions serving households.\n\t* Government Final Consumption Expenditure (GFCE): Expenditure by the government.\n\t* Gross Fixed Capital Formation (GFCF): Investments in fixed assets such as buildings, machinery, and equipment.\n\t* Change in Stocks: Increase or decrease in the stock of goods and materials.\n\t* Net Exports: Exports minus imports.\n2. **Income Method**: This method calculates GDP by adding up the income earned by different groups. The components are:\n\t* Compensation of Employees: Wages and salaries paid to employees.\n\t* Operating Surplus: Profits earned by businesses.\n\t* Mixed Income: Income earned by self-employed individuals.\n\t* Property Income: Income earned from ownership of assets such as land and buildings.\n\nThe two methods should, in principle, arrive at the same figure for GDP. However, in practice, there may be differences due to data limitations and other factors. The Central Statistics Office (CSO) of India uses both methods to calculate GDP and reconciles the differences to arrive at a final estimate."
+    },
+    {
+        "role": "user",
+        "content": "current bitcoin price ?"
+    },
+    {
+        "role": "assistant",
+        "content": "Error: 'ChatCompletion' object is not subscriptable"
+    },
+    {
+        "role": "user",
+        "content": "current bitcoin price"
+    },
+    {
+        "role": "assistant",
+        "content": "According to the available search results, the current price of Bitcoin is $85,759.09 per (BTC / USD) with a current market cap of $1,701.40B USD."
+    },
+    {
+        "role": "user",
+        "content": "all financial details of TATA company"
+    },
+    {
+        "role": "assistant",
+        "content": "According to the available search results, here are some financial details of the TATA company:\n\n* Total Reserves and Surplus: \u20b929,374.83 crore\n* Total Shareholders Funds: \u20b930,141.33 crore\n* Long Term Borrowings: (part of NON-CURRENT LIABILITIES)\n* Fair value of gross Investments: \u20b99,995.04 crore (as at March 31, 2024)\n* Cost price of gross Investments: \u20b9 (as at March 31, 2024)\n* Market capitalization of publicly listed Tata enterprises: more than $365 billion (as on March 31, 2024)\n* Market capitalization of publicly listed Tata Group companies: \u20b933.7 trillion (US$403 billion) (as of August 20, 2024)\n\nPlease note that these figures may not be up-to-date or comprehensive, and it's always recommended to check the company's official website, annual reports, or reliable financial sources for the most recent and accurate information."
+    },
+    {
+        "role": "user",
+        "content": "Hello"
+    },
+    {
+        "role": "assistant",
+        "content": "It seems you're referring to the song \"Hello\" by Adele. The song was released on October 23, 2015, as the lead single from her third studio album."
+    },
+    {
+        "role": "user",
+        "content": "what is the current bitcoin price ?"
+    },
+    {
+        "role": "assistant",
+        "content": "According to the available search results, the current price of Bitcoin is $82,479.28 per BTC."
+    },
+    {
+        "role": "user",
+        "content": "what is the GDP growth rate in India"
+    },
+    {
+        "role": "assistant",
+        "content": "Error: Unable to fetch AI response."
+    },
+    {
+        "role": "user",
+        "content": "what is the GDP growth rate in India"
+    },
+    {
+        "role": "assistant",
+        "content": "Error: Unable to fetch AI response."
+    },
+    {
+        "role": "user",
+        "content": "what is the GDP growth rate in India"
+    },
+    {
+        "role": "assistant",
+        "content": "Error: Unable to fetch AI response."
+    },
+    {
+        "role": "user",
+        "content": "Whats the current GDP Growth In India ?"
+    },
+    {
+        "role": "assistant",
+        "content": "Error: Unable to fetch AI response."
+    },
+    {
+        "role": "user",
+        "content": "Whats the current gdp rate in india ?"
+    },
+    {
+        "role": "assistant",
+        "content": "Based on the latest data, India's GDP growth is projected to be around 6.9% for 2024. This represents a slight moderation from the 7.2% growth recorded in 2023, but still positions India as one of the fastest-growing major economies globally. The manufacturing and services sectors are the key contributors to this growth."
+    },
+    {
+        "role": "user",
+        "content": "what's the current GDP rate in India"
+    },
+    {
+        "role": "assistant",
+        "content": "Based on the latest data, India's GDP growth is projected to be around 6.9% for 2024. This represents a slight moderation from the 7.2% growth recorded in 2023, but still positions India as one of the fastest-growing major economies globally. The manufacturing and services sectors are the key contributors to this growth."
+    }
+]

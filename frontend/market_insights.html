@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Insights - FinXpert</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles/market_insights.css">
+    <link rel="stylesheet" href="styles/theme.css">
+    <link rel="stylesheet" href="styles/chatbot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="index.html">FinXpert</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="dashboard.html">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="market_insights.html">Market Insights</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="reports.html">Reports</a>
+                            </li>
+                        </ul>
+                        <!-- Theme Switcher -->
+                        <div class="theme-switch-wrapper ms-auto">
+                            <div class="theme-logo">
+                                <span class="sun-icon"><i class="fas fa-sun"></i></span>
+                                <span class="moon-icon"><i class="fas fa-moon"></i></span>
+                            </div>
+                            <label class="theme-switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Economic Indicators Analysis Section -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Economic Indicators Analysis</h2>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <!-- GDP Growth Trends -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>GDP Growth Trends</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="gdpChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sector-wise Contributions -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Sector-wise GDP Contributions</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="sectorChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CPI and Inflation Analysis -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>CPI & Inflation Trends</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="inflationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget Allocation -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Budget Allocation Comparison</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forex Reserves -->
+            <div class="col-md-12 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Foreign Exchange Reserves & Trade Balance</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="forexChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Intelligence Section -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h2>Market Intelligence</h2>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <!-- Stock Market Performance Correlations -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Stock Market Performance Correlations</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="stockCorrelationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sector-wise Market Capitalization -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Sector-wise Market Capitalization</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="sectorMarketCapChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interest Rate Impacts -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Interest Rate Impacts</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="interestRateChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investment Flow Patterns -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Investment Flow Patterns</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="investmentFlowChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for graph details -->
+    <div class="modal fade" id="graphDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Graph Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <pre id="graphDetailsContent"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Chatbot Icon -->
+    <div id="chatbotIcon" class="bg-primary">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="market_insights.js"></script>
+    <script src="theme-switcher.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

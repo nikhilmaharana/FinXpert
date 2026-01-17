@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FinXpert</title>
+    <link rel="stylesheet" href="styles/login.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Login to FinXpert</h1>
+        <div id="errorMessage" class="error-message"></div>
+        <form id="loginForm">
+            <input type="text" id="userid" name="userid" placeholder="User ID" required>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <p>Don't have an account?</p>
+        <a href="signup.html" class="signup-link">Sign Up</a>
+    </div>
+    <script src="login.js"></script>
+
+</body>
+</html>

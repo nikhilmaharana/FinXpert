@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinXpert Dashboard</title>
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/theme.css">
+    <link rel="stylesheet" href="styles/auth-status.css">
+    <link rel="stylesheet" href="styles/chatbot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Fin<span>Xpert</span></div>
+            <nav>
+                <ul class="nav-links">
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Dashboard <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#market-insights" class="scroll-link">Market Insights</a></li>
+                            <li><a href="#ai-predictions" class="scroll-link">AI Predictions</a></li>
+                            <li><a href="#data-visualizations" class="scroll-link">Data Visualizations</a></li>
+                            <li><a href="#custom-reports" class="scroll-link">Custom Reports</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </nav>
+            <div class="right-nav">
+                <!-- Theme Switcher -->
+                <div class="theme-switch-wrapper">
+                    <div class="theme-logo">
+                        <span class="sun-icon"><i class="fas fa-sun"></i></span>
+                        <span class="moon-icon"><i class="fas fa-moon"></i></span>
+                    </div>
+                    <label class="theme-switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <!-- User Account Menu -->
+                <div class="user-menu">
+                    <a href="logout.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Dashboard Hero -->
+        <section class="dashboard-hero">
+            <div class="container">
+                <h1>Financial Insights Dashboard</h1>
+                <p>Welcome to your personalized financial intelligence center</p>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="stat-content">
+                            <h3>Stock Markets</h3>
+                            <p class="main-stat">+2.4%</p>
+                            <p class="sub-stat">Sensex today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+                        <div class="stat-content">
+                            <h3>GDP Growth</h3>
+                            <p class="main-stat">7.2%</p>
+                            <p class="sub-stat">Annual forecast</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+                        <div class="stat-content">
+                            <h3>Inflation</h3>
+                            <p class="main-stat">4.8%</p>
+                            <p class="sub-stat">Current rate</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-content">
+                            <h3>USD/INR</h3>
+                            <p class="main-stat">74.23</p>
+                            <p class="sub-stat">Current exchange</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Market Insights Section -->
+        <section id="market-insights" class="dashboard-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Real-Time Market Insights</h2>
+                    <p>Track stock trends & economic indicators with live data</p>
+                </div>
+                
+                <div class="section-content">
+                    <div class="card-grid">
+                        <div class="insight-card">
+                            <h3>Stock Market Performance</h3>
+                            <div class="chart-container">
+                                <canvas id="stockMarketChart"></canvas>
+                            </div>
+                            <div class="insight-details">
+                                <p>Key indices movement over the past week</p>
+                                <a href="#" class="insight-action">View detailed analysis</a>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-card">
+                            <h3>Sector Performance</h3>
+                            <div class="chart-container">
+                                <canvas id="sectorPerformanceChart"></canvas>
+                            </div>
+                            <div class="insight-details">
+                                <p>Sector-wise growth and comparison</p>
+                                <a href="#" class="insight-action">Explore sectors</a>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-card">
+                            <h3>Interest Rate Trends</h3>
+                            <div class="chart-container">
+                                <canvas id="interestRateChart"></canvas>
+                            </div>
+                            <div class="insight-details">
+                                <p>RBI rate trends and forecasts</p>
+                                <a href="#" class="insight-action">View historical data</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Predictions Section -->
+        <section id="ai-predictions" class="dashboard-section alt-bg">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-robot"></i> AI-Powered Predictions</h2>
+                    <p>Financial forecasts and pattern recognition using machine learning</p>
+                </div>
+                
+                <div class="section-content">
+                    <div class="prediction-cards">
+                        <div class="prediction-card">
+                            <div class="prediction-header">
+                                <h3>GDP Growth Forecast</h3>
+                                <span class="confidence">92% Confidence</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="gdpPredictionChart"></canvas>
+                            </div>
+                            <div class="prediction-summary">
+                                <p>Our AI predicts 7.8% GDP growth for the next fiscal year based on current economic indicators and global trends.</p>
+                                <div class="prediction-factors">
+                                    <span>Consumer spending <i class="fas fa-arrow-up"></i></span>
+                                    <span>Manufacturing <i class="fas fa-arrow-up"></i></span>
+                                    <span>Exports <i class="fas fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="prediction-card">
+                            <div class="prediction-header">
+                                <h3>Inflation Forecast</h3>
+                                <span class="confidence">87% Confidence</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="inflationPredictionChart"></canvas>
+                            </div>
+                            <div class="prediction-summary">
+                                <p>Inflation is predicted to stabilize at 4.5-5.0% over the next 6 months with gradual decline in Q4 2025.</p>
+                                <div class="prediction-factors">
+                                    <span>Food prices <i class="fas fa-arrow-up"></i></span>
+                                    <span>Fuel costs <i class="fas fa-arrow-down"></i></span>
+                                    <span>Housing <i class="fas fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="prediction-card">
+                            <div class="prediction-header">
+                                <h3>Market Sentiment Analysis</h3>
+                                <span class="confidence">89% Confidence</span>
+                            </div>
+                            <div class="sentiment-gauge">
+                                <div class="gauge-container">
+                                    <div class="gauge" id="sentimentGauge">
+                                        <div class="gauge-needle" id="sentimentNeedle"></div>
+                                    </div>
+                                    <div class="gauge-labels">
+                                        <span>Bearish</span>
+                                        <span>Neutral</span>
+                                        <span>Bullish</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="prediction-summary">
+                                <p>Market sentiment analysis from news, social media, and trading patterns indicates moderately bullish outlook for Indian markets.</p>
+                                <a href="#" class="insight-action">See detailed analysis</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Visualizations Section -->
+        <section id="data-visualizations" class="dashboard-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-pie"></i> Data Visualizations</h2>
+                    <p>Transform complex financial data into interactive visualizations</p>
+                </div>
+                
+                <div class="section-content">
+                    <div class="visualization-container">
+                        <div class="viz-controls">
+                            <div class="viz-selector">
+                                <label for="vizType">Select Visualization:</label>
+                                <select id="vizType">
+                                    <option value="gdp-breakdown">GDP Sector Breakdown</option>
+                                    <option value="budget-allocation">Budget Allocation</option>
+                                    <option value="inflation-components">Inflation Components</option>
+                                    <option value="forex-reserves">Forex Reserves</option>
+                                </select>
+                            </div>
+                            <div class="viz-period">
+                                <label for="vizPeriod">Time Period:</label>
+                                <select id="vizPeriod">
+                                    <option value="1y">1 Year</option>
+                                    <option value="5y" selected>5 Years</option>
+                                    <option value="10y">10 Years</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="viz-main">
+                            <div id="mainVisualization" class="viz-canvas">
+                                <canvas id="mainVizChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="viz-insights">
+                            <h3>Data Insights</h3>
+                            <div class="insights-content" id="vizInsights">
+                                <p><strong>GDP Sector Analysis:</strong> Services sector continues to be the largest contributor at 54.3% of total GDP, growing at 8.4% annually.</p>
+                                <p><strong>Key Growth Areas:</strong> IT services, financial services, and retail show highest sectoral growth.</p>
+                                <p><strong>Trend Analysis:</strong> Manufacturing sector share has increased by 2.1% over the past 5 years, indicating successful policy initiatives.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Reports Section -->
+        <section id="custom-reports" class="dashboard-section alt-bg">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-file-alt"></i> Custom Reports</h2>
+                    <p>Generate research-quality financial analysis reports</p>
+                </div>
+                
+                <div class="section-content">
+                    <div class="report-builder">
+                        <div class="report-options">
+                            <h3>Create Custom Report</h3>
+                            <form id="reportForm">
+                                <div class="form-group">
+                                    <label for="reportType">Report Type:</label>
+                                    <select id="reportType">
+                                        <option value="economic-outlook">Economic Outlook</option>
+                                        <option value="sector-performance">Sector Performance</option>
+                                        <option value="budget-impact">Budget Impact Analysis</option>
+                                        <option value="investment-strategy">Investment Strategy</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reportPeriod">Time Period:</label>
+                                    <select id="reportPeriod">
+                                        <option value="quarterly">Quarterly</option>
+                                        <option value="half-yearly">Half-Yearly</option>
+                                        <option value="annual">Annual</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Include Sections:</label>
+                                    <div class="checkbox-group">
+                                        <label><input type="checkbox" checked> Executive Summary</label>
+                                        <label><input type="checkbox" checked> Data Analysis</label>
+                                        <label><input type="checkbox" checked> Visual Charts</label>
+                                        <label><input type="checkbox" checked> Future Outlook</label>
+                                        <label><input type="checkbox"> Comparative Analysis</label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-generate-report">Generate Report</button>
+                            </form>
+                        </div>
+                        
+                        <div class="report-preview">
+                            <h3>Your Reports</h3>
+                            <div class="reports-list">
+                                <div class="report-item">
+                                    <div class="report-icon"><i class="fas fa-file-pdf"></i></div>
+                                    <div class="report-info">
+                                        <h4>Economic Outlook Q1 2025</h4>
+                                        <p>Generated on: March 15, 2025</p>
+                                    </div>
+                                    <div class="report-actions">
+                                        <a href="#" class="btn-view-report"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="btn-download-report"><i class="fas fa-download"></i></a>
+                                    </div>
+                                </div>
+                                <div class="report-item">
+                                    <div class="report-icon"><i class="fas fa-file-pdf"></i></div>
+                                    <div class="report-info">
+                                        <h4>IT Sector Performance Analysis</h4>
+                                        <p>Generated on: February 28, 2025</p>
+                                    </div>
+                                    <div class="report-actions">
+                                        <a href="#" class="btn-view-report"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="btn-download-report"><i class="fas fa-download"></i></a>
+                                    </div>
+                                </div>
+                                <div class="report-item">
+                                    <div class="report-icon"><i class="fas fa-file-pdf"></i></div>
+                                    <div class="report-info">
+                                        <h4>Budget Impact on Healthcare</h4>
+                                        <p>Generated on: February 10, 2025</p>
+                                    </div>
+                                    <div class="report-actions">
+                                        <a href="#" class="btn-view-report"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="btn-download-report"><i class="fas fa-download"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Transform Your Financial Insights</h2>
+                <p>Subscribe to our premium plan to unlock advanced AI predictions and custom report features</p>
+                <a href="#" class="btn-cta">Upgrade to Premium</a>
+            </div>
+            <div class="cta-image">
+                <img src="assets/finance-growth.svg" alt="Financial Growth" class="cta-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FinXpert</h3>
+                    <p>Your AI-powered financial insights platform for Indian economic data analysis.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#market-insights">Market Insights</a></li>
+                        <li><a href="#ai-predictions">AI Predictions</a></li>
+                        <li><a href="#data-visualizations">Data Visualizations</a></li>
+                        <li><a href="#custom-reports">Custom Reports</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for updates on economic insights and new features.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FinXpert. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Icon -->
+    <div id="chatbotIcon">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data/dashboard-data.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="theme-switcher.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

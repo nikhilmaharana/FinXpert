@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinXpert - Reports</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles/report.css">
+    <link rel="stylesheet" href="styles/theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="report.js" defer></script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">FinXpert</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market_insights.html">Market Insights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="reports.html">Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="chatbot.html">AI Assistant</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="search-bar flex">
+                <input type="text" class="form-control" id="search-text" placeholder="Search reports...">
+                <button class="btn btn-light ms-2" id="search-button">Search</button>
+            </div>
+            <!-- Theme Switcher -->
+            <div class="theme-switch-wrapper ms-3">
+                <div class="theme-logo">
+                    <span class="sun-icon"><i class="fas fa-sun"></i></span>
+                    <span class="moon-icon"><i class="fas fa-moon"></i></span>
+                </div>
+                <label class="theme-switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1 class="text-center mb-4">Financial Reports & Analysis</h1>
+        
+        <!-- Report Types Tabs -->
+        <ul class="nav nav-tabs" id="reportTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="economic-tab" data-bs-toggle="tab" data-bs-target="#economic" type="button" role="tab">Quarterly Economic Outlook</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="sector-tab" data-bs-toggle="tab" data-bs-target="#sector" type="button" role="tab">Sector Performance</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="budget-tab" data-bs-toggle="tab" data-bs-target="#budget" type="button" role="tab">Budget Impact</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="investment-tab" data-bs-toggle="tab" data-bs-target="#investment" type="button" role="tab">Investment Opportunities</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="custom-tab" data-bs-toggle="tab" data-bs-target="#custom" type="button" role="tab">Customizable Reports</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="market-summary-tab" data-bs-toggle="tab" data-bs-target="#market-summary" type="button" role="tab">Market Insights Summary</button>
+            </li>
+        </ul>
+        
+        <!-- Tab Content -->
+        <div class="tab-content p-3 border border-top-0 rounded-bottom mb-4" id="reportTabContent">
+            <!-- Economic Outlook Tab -->
+            <div class="tab-pane fade show active" id="economic" role="tabpanel">
+                <h3>Quarterly Economic Outlook with AI-Driven Predictions</h3>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Q1 2025 Economic Outlook</h5>
+                            </div>
+                            <div class="card-body">
+                                <h6>Key Highlights:</h6>
+                                <ul>
+                                    <li>GDP growth projected at 7.0%</li>
+                                    <li>Inflation expected to moderate to 4.8%</li>
+                                    <li>Rupee likely to stabilize against USD</li>
+                                </ul>
+                                <div class="mt-3">
+                                    <canvas id="economicForecastChart" height="200"></canvas>
+                                </div>
+                                <p class="mt-3"><strong>AI Prediction:</strong> Economic activity expected to accelerate in manufacturing sector with 8.2% growth in Q2.</p>
+                                <button class="btn btn-primary mt-2">Download Full Report</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Long-term Economic Trends</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Based on our AI analysis of historical data and current economic indicators, we project the following trends for 2025-2026:</p>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <canvas id="gdpForecastChart" height="250"></canvas>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <canvas id="inflationForecastChart" height="250"></canvas>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <h6>Key Risk Factors:</h6>
+                                    <ul>
+                                        <li>Global commodity price fluctuations</li>
+                                        <li>Geopolitical tensions affecting trade</li>
+                                        <li>Domestic policy changes following elections</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sector Performance Tab -->
+            <div class="tab-pane fade" id="sector" role="tabpanel">
+                <h3>Sector-specific Performance Summaries</h3>
+                <div class="row mb-3">
+                    <div class="col-md-12 mb-3">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Top Performing Sectors</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="sectorPerformanceChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">IT Sector Growth Opportunities</h5>
+                            </div>
+                            <div class="card-body">
+                                <h6>Key Growth Drivers:</h6>
+                                <ul>
+                                    <li>Digital transformation initiatives (18.5% YoY growth)</li>
+                                    <li>AI and machine learning solutions (32% growth potential)</li>
+                                    <li>Cloud infrastructure expansion (24.3% growth)</li>
+                                </ul>
+                                <p><strong>Recommendation:</strong> Strong investment potential in mid-cap IT service providers focused on digital transformation.</p>
+                                <button class="btn btn-primary mt-2">Download IT Sector Report</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Banking & Financial Services Outlook</h5>
+                            </div>
+                            <div class="card-body">
+                                <h6>Key Growth Drivers:</h6>
+                                <ul>
+                                    <li>Credit growth expected at 15.3% in FY2025</li>
+                                    <li>Digital banking adoption projected to increase by 28%</li>
+                                    <li>Asset quality improvements across public sector banks</li>
+                                </ul>
+                                <p><strong>Recommendation:</strong> Private sector banks with strong digital capabilities show promising risk-adjusted returns.</p>
+                                <button class="btn btn-primary mt-2">Download BFSI Sector Report</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Budget Impact Tab -->
+            <div class="tab-pane fade" id="budget" role="tabpanel">
+                <h3>Budget Impact Assessments on Economic Sectors</h3>
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <div class="card mb-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Budget Allocation Impact Analysis</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <canvas id="budgetImpactChart" height="300"></canvas>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Most Impacted Sectors:</h6>
+                                        <ol>
+                                            <li><strong>Infrastructure:</strong> ₹10.5 lakh crore allocation (↑15.8%)</li>
+                                            <li><strong>Agriculture:</strong> ₹1.32 lakh crore allocation (↑9.3%)</li>
+                                            <li><strong>Defense:</strong> ₹6.21 lakh crore allocation (↑5.7%)</li>
+                                            <li><strong>Healthcare:</strong> ₹2.44 lakh crore allocation (↑12.2%)</li>
+                                            <li><strong>Education:</strong> ₹1.16 lakh crore allocation (↑8.4%)</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Tax Policy Changes and Economic Impact</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Tax Change</th>
+                                                <th>Sector Impact</th>
+                                                <th>Economic Growth Impact</th>
+                                                <th>Consumer Spending Impact</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>GST simplification for MSMEs</td>
+                                                <td>Manufacturing (+2.8%), Retail (+1.7%)</td>
+                                                <td>+0.3% to GDP</td>
+                                                <td>+1.2% projected increase</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Corporate tax rationalization</td>
+                                                <td>IT (+3.1%), Pharma (+2.5%)</td>
+                                                <td>+0.4% to GDP</td>
+                                                <td>Minimal direct impact</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Personal income tax relief</td>
+                                                <td>Consumer Goods (+2.2%), Auto (+1.9%)</td>
+                                                <td>+0.2% to GDP</td>
+                                                <td>+2.5% projected increase</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <button class="btn btn-primary mt-3">Download Comprehensive Budget Impact Report</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Investment Opportunities Tab -->
+            <div class="tab-pane fade" id="investment" role="tabpanel">
+                <h3>Investment Opportunity Reports</h3>
+                <div class="row mb-3">
+                    <div class="col-md-12 mb-3">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Investment Climate Based on Economic Indicators</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <canvas id="investmentOpportunityChart" height="300"></canvas>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h6>Top Investment Themes for 2025:</h6>
+                                        <ol>
+                                            <li><strong>Renewable Energy Infrastructure</strong> (Expected CAGR: 18.7%)</li>
+                                            <li><strong>Digital Finance & Fintech</strong> (Expected CAGR: 24.3%)</li>
+                                            <li><strong>Manufacturing Automation</strong> (Expected CAGR: 16.9%)</li>
+                                            <li><strong>Healthcare Technology</strong> (Expected CAGR: 21.2%)</li>
+                                            <li><strong>Green Construction</strong> (Expected CAGR: 15.8%)</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">FDI Inflow Trends & Opportunities</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="fdiTrendsChart" height="200"></canvas>
+                                <div class="mt-3">
+                                    <p><strong>Key Insight:</strong> Manufacturing sector to receive highest FDI inflows, projected to increase by 22.3% in 2025.</p>
+                                    <p><strong>Policy Impact:</strong> Recent FDI policy liberalization in defense and insurance sectors creates new investment avenues.</p>
+                                </div>
+                                <button class="btn btn-primary mt-2">Download FDI Report</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Risk-Adjusted Return Analysis</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="riskReturnChart" height="200"></canvas>
+                                <div class="mt-3">
+                                    <h6>Risk-Adjusted Investment Recommendations:</h6>
+                                    <ul>
+                                        <li><strong>Low Risk:</strong> Government infrastructure bonds (7.8% yield)</li>
+                                        <li><strong>Medium Risk:</strong> Blue-chip manufacturing stocks (12.5% expected return)</li>
+                                        <li><strong>High Growth:</strong> Clean energy startups (25%+ potential return)</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-primary mt-2">Download Risk Analysis Report</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Customizable Reports Tab -->
+            <div class="tab-pane fade" id="custom" role="tabpanel">
+                <h3>Customizable Reports</h3>
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Build Your Custom Report</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="customReportForm">
+                                    <div class="row mb-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Select Parameters</label>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="gdp" id="gdpCheck" checked>
+                                                <label class="form-check-label" for="gdpCheck">GDP Growth</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="inflation" id="inflationCheck" checked>
+                                                <label class="form-check-label" for="inflationCheck">Inflation</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="interest" id="interestCheck">
+                                                <label class="form-check-label" for="interestCheck">Interest Rates</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="forex" id="forexCheck">
+                                                <label class="form-check-label" for="forexCheck">Forex Reserves</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="stock" id="stockCheck">
+                                                <label class="form-check-label" for="stockCheck">Stock Market</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Time Period</label>
+                                            <select class="form-select mb-3" id="timePeriodSelect">
+                                                <option value="quarterly">Quarterly</option>
+                                                <option value="halfyearly">Half Yearly</option>
+                                                <option value="yearly" selected>Yearly</option>
+                                                <option value="5year">5 Year</option>
+                                            </select>
+                                            
+                                            <label class="form-label">Date Range</label>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <input type="date" class="form-control" id="startDate" value="2020-01-01">
+                                                </div>
+                                                <div class="col-6">
+                                                    <input type="date" class="form-control" id="endDate" value="2025-01-01">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Sectors</label>
+                                            <select class="form-select mb-3" id="sectorSelect" multiple size="5">
+                                                <option value="all" selected>All Sectors</option>
+                                                <option value="it">IT & Technology</option>
+                                                <option value="finance">Banking & Finance</option>
+                                                <option value="pharma">Pharmaceutical</option>
+                                                <option value="auto">Automotive</option>
+                                                <option value="energy">Energy</option>
+                                                <option value="consumer">Consumer Goods</option>
+                                                <option value="infra">Infrastructure</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 text-center">
+                                            <button type="button" id="generateReportBtn" class="btn btn-primary">Generate Custom Report</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row" id="customReportResult" style="display: none;">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Your Custom Report</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="customReportContent">
+                                    <div class="text-center">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p>Generating your custom report...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Market Insights Summary Tab -->
+            <div class="tab-pane fade" id="market-summary" role="tabpanel">
+                <h3>Market Insights Summary</h3>
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <div class="card mb-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Economic Indicators Analysis</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>This section summarizes the key economic indicators from the Market Insights dashboard:</p>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>GDP Growth Trends</h6>
+                                        <p>India's GDP has shown consistent growth over the past 5 years, with a notable recovery post-pandemic. Current growth rate stands at 6.9% for 2024, with key contributions from the services and manufacturing sectors.</p>
+                                        <a href="market_insights.html#gdp-section" class="btn btn-sm btn-outline-primary">View Full GDP Analysis</a>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Sector-wise GDP Contributions</h6>
+                                        <p>The services sector continues to be the largest contributor to India's GDP at 54%, followed by manufacturing at 30%, and agriculture at 16%. The IT services subsector shows the highest growth rate at 11.3%.</p>
+                                        <a href="market_insights.html#sector-section" class="btn btn-sm btn-outline-primary">View Sector Analysis</a>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <h6>CPI & Inflation Analysis</h6>
+                                        <p>Inflation has moderated to 5.1% as of February 2024, largely within the RBI's target range. Food inflation remains slightly elevated at if 5.8%, while core inflation has seen a decline to 4.2%.</p>
+                                        <a href="market_insights.html#inflation-section" class="btn btn-sm btn-outline-primary">View Inflation Analysis</a>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Budget Allocation Comparisons</h6>
+                                        <p>The government budget shows increased allocation to infrastructure (15.8% increase), healthcare (12.2% increase), and digital initiatives (18.5% increase) compared to the previous fiscal year.</p>
+                                        <a href="market_insights.html#budget-section" class="btn btn-sm btn-outline-primary">View Budget Analysis</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Market Intelligence Summary</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>Stock Market Performance Correlations</h6>
+                                        <p>The Indian stock markets (Sensex and Nifty) have shown a strong positive correlation with GDP growth (correlation coefficient: 0.78) and a negative correlation with interest rates (correlation coefficient: -0.62).</p>
+                                        <a href="market_insights.html#stock-correlation" class="btn btn-sm btn-outline-primary">View Stock Correlation Analysis</a>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Sector-wise Market Capitalization</h6>
+                                        <p>The banking sector leads with 28% of total market capitalization, followed by IT (22%), energy (15%), and consumer goods (12%). The renewable energy subsector has shown the highest growth in market cap at 32%.</p>
+                                        <a href="market_insights.html#sector-cap" class="btn btn-sm btn-outline-primary">View Market Cap Analysis</a>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <h6>Interest Rate Impacts</h6>
+                                        <p>The RBI's monetary policy has maintained a balanced approach with the repo rate at 6.25%. This has positively impacted the housing sector with a 15% growth in new loans, while moderating consumer credit expansion to sustainable levels.</p>
+                                        <a href="market_insights.html#interest-rates" class="btn btn-sm btn-outline-primary">View Interest Rate Analysis</a>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Investment Flow Patterns</h6>
+                                        <p>FDI inflows have increased by 15% year-over-year, with the manufacturing sector receiving the largest share at 28%. FII flows have been positive for the last three quarters, primarily directed towards the technology and financial sectors.</p>
+                                        <a href="market_insights.html#investment-flows" class="btn btn-sm btn-outline-primary">View Investment Flows Analysis</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="report.js"></script>
+</body>
+
+</html>

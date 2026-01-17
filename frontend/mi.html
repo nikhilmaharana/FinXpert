@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Market Insights</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fc;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .search-bar {
+            width: 100%;
+            padding: 10px;
+            margin: 20px 0;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .search-button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .search-button:hover {
+            background-color: #0056b3;
+        }
+        .results {
+            margin-top: 20px;
+        }
+        .result-item {
+            margin-bottom: 15px;
+        }
+        .result-item a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Real-Time Market Insights</h1>
+    </header>
+    <div class="container">
+        <input type="text" id="search-query" class="search-bar" placeholder="Search for market data (e.g. stock:AAPL)">
+        <button class="search-button" onclick="fetchMarketData()">Search</button>
+        <div id="results" class="results"></div>
+    </div>
+
+    <script>
+        async function fetchMarketData() {
+            const query = document.getElementById('search-query').value;
+            const resultsDiv = document.getElementById('results');
+
+            if (!query) {
+                resultsDiv.innerHTML = '<p>Please enter a query!</p>';
+                return;
+            }
+
+            // Show loading indicator
+            resultsDiv.innerHTML = '<p>Loading...</p>';
+
+            // Fetch data from Flask backend
+            const response = await fetch(`/market?query=${query}`);
+            const data = await response.json();
+
+            if (data.error) {
+                resultsDiv.innerHTML = `<p>Error: ${data.error}</p>`;
+                return;
+            }
+
+            resultsDiv.innerHTML = ''; // Clear the loading message
+
+            // Display stock data
+            if (data.symbol) {
+                resultsDiv.innerHTML = `
+                    <h3>Stock Information for ${data.symbol}</h3>
+                    <p>Price: $${data.price}</p>
+                    <p>Last Updated: ${data.time}</p>
+                `;
+            } 
+            // Display market news
+            else {
+                resultsDiv.innerHTML = '<h3>Market News:</h3>';
+                data.forEach(item => {
+                    resultsDiv.innerHTML += `
+                        <div class="result-item">
+                            <a href="${item.link}" target="_blank">${item.title}</a>
+                        </div>
+                    `;
+                });
+            }
+        }
+    </script>
+</body>
+</html>

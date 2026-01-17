@@ -1,0 +1,10 @@
+[
+    {
+        "role": "user",
+        "content": "Hello"
+    },
+    {
+        "role": "assistant",
+        "content": "I'm currently experiencing connectivity issues with my knowledge database. However, FinXpert has extensive market insights available in the Market Insights section where you can find economic indicators and market intelligence visualizations."
+    }
+]
